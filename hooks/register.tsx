@@ -222,7 +222,14 @@ export const register: Register = on => {
       name: 'prompt-master',
       description: 'Improve a rough prompt before sending it (optional: /prompt-master <your rough idea>)',
     })
-    return next(e)
+    const started = await next(e)
+    // Some surfaces (the desktop app) attach after the session starts and do not
+    // ask the band to draw until something changes: redraw it a few times.
+    $.ui.invalidate('ui.render')
+    for (const ms of [300, 1500, 4000, 10000]) {
+      $.clock.after(ms, () => $.ui.invalidate('ui.render'))
+    }
+    return started
   })
 
   on('command.run', { command: 'prompt-master' }, async ($, e) => {

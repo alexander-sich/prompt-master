@@ -1,0 +1,6 @@
+{
+  "name": "prompt-master",
+  "version": "0.1.0",
+  "description": "Turn a rough prompt into a structured Role/Task/Context/Output Format prompt, with clarifying questions and a preview before sending.",
+  "types": "./types/index.d.ts"
+}
